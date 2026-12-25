@@ -1,0 +1,8 @@
+open bar
+wall 0.8
+solve averaged
+prove alone voxel 0.4
+autograde weight 28.5 walls 0.6 1.8
+prove alone voxel 0.4
+save crates/engine/stored/bar.lwp
+runs

@@ -1,0 +1,19 @@
+[package]
+name = "latticewright-ui"
+description = "The window: views, charts, 3D pictures and commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+glow = "0.17.0"
+latticewright-engine = { path = "../engine" }
+png = "0.18"
+rfd = "0.18.0"
+
+[lints]
+workspace = true

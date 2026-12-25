@@ -1,0 +1,24 @@
+[package]
+name = "latticewright-engine"
+description = "Parts, lattices, stiffness, stress and meshes. No window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+rayon = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+pulp = "0.22"
+stepmesh = "0.2"
+quick-xml = "0.41"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sysinfo = { version = "0.39", default-features = false, features = ["system"] }
+png = "0.18"
+flate2 = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,122 @@
+# One walk through the whole window: every view, with clicks, keys and commands, the way a person
+# does it. A step that does not find its button or its words ends the walk with an error.
+# Run it in an empty folder that holds link.stl from tools/part.py:
+#
+#     latticewright --script walk.txt
+
+size 1440x810
+wait
+# Start: open an example with its stored results, turn it, come closer
+press Open Robot wheel
+wait
+expect Robot wheel
+drag 700 330 800 300
+slide 700 330 740 350
+wheel 700 330 3
+double 700 330
+# Model: cut, thicker walls, take it back
+press Model
+press Cut: y
+expect cut y
+drag 633 118 660 118
+press Other side
+press Cut: Off
+press Lattice
+press Wall: Even
+wait
+expect Even wall
+press Wall: By stress
+wait
+expect Wall by stress
+key ctrl Z
+wait
+expect taken back
+# An own part, dropped on the window: hold it, push it, say what stays solid
+drop link.stl
+wait
+expect 8 faces
+press Not held yet
+press 7 hole
+press Held: All
+wait
+expect held
+press Lattice
+do load face 8 0 0 -200
+wait
+expect 200 N
+do keep face 7 thickness 2
+do keep face 8 thickness 2
+wait
+# Solve, let the walls grow where they carry, prove it
+key F5
+wait
+expect moves
+do autograde weight 36 walls 0.6 1.8
+wait
+expect run 2
+key F8
+frames 20
+press Stop
+wait
+expect stopped
+key F8
+wait
+expect It holds
+# Stress: point at a wall, enlarge the movement
+key 3
+press Cut: y
+wait
+move 690 330
+wait
+expect stress in the real lattice
+drag 951 118 985 118
+key Space
+frames 90
+expect movement enlarged
+key Space
+# Walls: check them, fly to the thinnest place
+key 4
+key F7
+wait
+expect no loose pieces
+# Cell lab: two cells, then take one
+key 5
+press Kelvin
+wait
+expect Kelvin
+press Use A in the part
+wait
+expect Kelvin 8
+key ctrl Z
+wait
+# Runs: compare two of them
+key 6
+wait
+press 3 Even wall
+wait
+expect Difference
+# Checks: run one with a click
+key 7
+press Beam of
+wait
+expect 1 of 1 inside
+# Files, in the way a command does it
+do run 2
+wait
+do save walk.lwp; report walk.html; export walk.3mf
+wait
+expect read again and good
+# The line for commands completes a word and gives help
+key ctrl K
+type autog
+key Tab
+key Escape
+key ctrl K
+type help
+key Enter
+wait
+expect Close
+key Escape
+do nonsense
+expect nonsense
+journal

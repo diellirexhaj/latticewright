@@ -1,0 +1,32 @@
+[package]
+name = "latticewright-app"
+description = "Latticewright as a window and as a command line program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+default-run = "latticewright"
+
+[[bin]]
+name = "latticewright"
+path = "src/main.rs"
+
+[[bin]]
+name = "lattice"
+path = "src/bin/lattice.rs"
+
+[dependencies]
+latticewright-engine = { path = "../engine" }
+latticewright-ui = { path = "../ui" }
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "glow", "wayland", "x11"] }
+rayon = "1"
+png = "0.18"
+# The same versions that eframe opens its window with. For pictures without a window.
+glutin = "0.32"
+glutin-winit = "0.5"
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+
+[lints]
+workspace = true

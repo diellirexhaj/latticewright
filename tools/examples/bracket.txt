@@ -1,0 +1,21 @@
+open bracket
+inside solid
+inside empty
+inside lattice
+wall 0.8
+solve averaged
+prove alone voxel 0.4
+grade wall by stress 0.6 1.8
+autograde weight 67.4 walls 0.6 1.8
+prove alone voxel 0.4
+lattice schwarz cell 8
+autograde weight 67.4 walls 0.6 1.8
+lattice diamond cell 8
+autograde weight 67.4 walls 0.6 1.8
+prove alone voxel 0.4
+lattice gyroid cell 8
+autograde weight 62 walls 0.6 1.8
+autograde weight 80 walls 0.6 1.8
+autograde weight 67.4 walls 0.6 1.8
+save crates/engine/stored/bracket.lwp
+runs

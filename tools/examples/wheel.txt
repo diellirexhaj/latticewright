@@ -1,0 +1,8 @@
+open wheel
+wall 0.8
+solve averaged
+prove alone voxel 0.4
+autograde weight 70.1 walls 0.6 1.8
+prove alone voxel 0.4
+save crates/engine/stored/wheel.lwp
+runs
